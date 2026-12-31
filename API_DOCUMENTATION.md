@@ -14,8 +14,9 @@ This document provides comprehensive API documentation for the P-004 Complaint M
 
 ### Configuration
 ```python
+import os
 import google.generativeai as genai
-genai.configure(api_key="AIzaSyAS0gSykyuzXdnLDvgPdLGP6_pdviK3l14")
+genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
 model = genai.GenerativeModel("gemini-2.0-flash-exp")
 ```
 
@@ -297,7 +298,7 @@ CREATE TABLE chat_history (
 ```bash
 curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent" \
   -H 'Content-Type: application/json' \
-  -H 'X-goog-api-key: AIzaSyAS0gSykyuzXdnLDvgPdLGP6_pdviK3l14' \
+  -H "X-goog-api-key: $GEMINI_API_KEY" \
   -X POST \
   -d '{
     "contents": [
@@ -314,9 +315,10 @@ curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:g
 
 ### Python Integration Example
 ```python
+import os
 import google.generativeai as genai
 
-genai.configure(api_key="AIzaSyAS0gSykyuzXdnLDvgPdLGP6_pdviK3l14")
+genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
 model = genai.GenerativeModel("gemini-2.0-flash-exp")
 
 response = model.generate_content(
@@ -365,8 +367,8 @@ print(response.text)
 
 ### Environment Variables
 ```env
-GEMINI_API_KEY=AIzaSyAS0gSykyuzXdnLDvgPdLGP6_pdviK3l14
-SECRET_KEY=P-004-complaint-management-secret-key
+GEMINI_API_KEY=your-gemini-api-key
+SECRET_KEY=change-me
 DATABASE_URL=sqlite:///complaints.db
 FLASK_ENV=production
 ```

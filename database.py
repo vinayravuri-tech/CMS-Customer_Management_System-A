@@ -157,15 +157,15 @@ class Database:
         conn = self.get_connection()
         cursor = conn.cursor()
         
-        # Check if leena admin exists
-        cursor.execute("SELECT id FROM users WHERE username = 'leena'")
+        # Check if second demo admin exists
+        cursor.execute("SELECT id FROM users WHERE username = 'admin2'")
         if not cursor.fetchone():
-            # Create leena admin user
+            # Create second demo admin user
             password_hash = hashlib.sha256("12345678".encode()).hexdigest()
             cursor.execute('''
                 INSERT INTO users (username, email, password_hash, full_name, is_admin)
                 VALUES (?, ?, ?, ?, ?)
-            ''', ("leena", "leenageepalem@gmail.com", password_hash, "Leena Geepalem", True))
+            ''', ("admin2", "admin2@example.com", password_hash, "Demo Admin", True))
         
         # Check if default admin exists
         cursor.execute("SELECT id FROM users WHERE username = 'admin'")
